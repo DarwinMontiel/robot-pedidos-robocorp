@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [Sin publicar]
+
+### Corregido
+- Tras un pedido fallido el formulario no se recargaba (la URL lleva `#`) y conservaba los datos
+  del pedido anterior. Ahora se fuerza una carga completa.
+- Si el sitio no carga al empezar, el lote ya no se aborta sin reporte de turno.
+- El número de línea de las filas apartadas es el real aunque el CSV tenga líneas en blanco.
+
+### Agregado
+- Guías de contribución y de seguridad.
+
 ## [1.1.0] - 2026-11-13
 
 ### Cambiado

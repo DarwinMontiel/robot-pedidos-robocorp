@@ -8,7 +8,7 @@ from typing import Any, cast
 import pytest
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
-from robot.config import Selectors
+from robot.config import ORDER_URL, Selectors
 from robot.order_page import OrderPage
 from robot.retry import StepFailedError
 
@@ -102,3 +102,19 @@ def test_recovering_from_a_failed_order_never_aborts_the_batch(tmp_path: Path) -
 
     assert page.capture_evidence(tmp_path / "errores" / "pedido_2.png") is None
     assert page.reset() is False
+
+
+def test_reset_forces_a_real_reload() -> None:
+    """Con ``#`` en la URL, ir a la misma dirección conserva el formulario del pedido anterior."""
+
+    class RecordingPage:
+        def __init__(self) -> None:
+            self.visited: list[str] = []
+
+        def goto(self, url: str) -> None:
+            self.visited.append(url)
+
+    fake = RecordingPage()
+
+    assert OrderPage(cast(Any, fake)).reset() is True
+    assert fake.visited == ["about:blank", ORDER_URL]

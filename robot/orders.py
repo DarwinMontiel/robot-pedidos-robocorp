@@ -89,7 +89,9 @@ def parse_orders(rows: Iterable[Mapping[str, str | None]]) -> Batch:
     """
     batch = Batch()
     seen: set[int] = set()
-    for line, row in enumerate(rows, start=2):
+    for position, row in enumerate(rows, start=2):
+        # El lector de CSV conoce la línea real aunque haya líneas en blanco o campos multilínea.
+        line = rows.line_num if isinstance(rows, csv.DictReader) else position
         try:
             order = Order.from_row(row)
             if order.number in seen:

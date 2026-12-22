@@ -56,7 +56,8 @@ def run_shift() -> ShiftReport:
     log.info(f"{len(batch.orders)} pedidos por procesar")
 
     page = OrderPage(browser.page())
-    page.open()
+    if not page.reset():
+        log.warn("El formulario no cargó; se intentará con el primer pedido")
 
     for order in batch.orders:
         try:
