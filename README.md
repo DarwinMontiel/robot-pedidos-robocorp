@@ -1,13 +1,13 @@
 <div align="center">
 
-# Robot de pedidos · Robocorp
+# Taller de robots
 
 **Bot RPA en Python que procesa el lote diario de pedidos de un aplicativo web: valida cada fila,
 llena el formulario, reintenta los envíos que el servidor rechaza, genera un recibo PDF con la
 imagen del producto, entrega los recibos en un ZIP y deja un reporte de turno.**
 Proyecto de la certificación *Robocorp Automation Developer – Python* (niveles I a III).
 
-[![CI](https://github.com/DarwinMontiel/robot-pedidos-robocorp/actions/workflows/ci.yml/badge.svg)](https://github.com/DarwinMontiel/robot-pedidos-robocorp/actions/workflows/ci.yml)
+[![CI](https://github.com/DarwinMontiel/taller-de-robots/actions/workflows/ci.yml/badge.svg)](https://github.com/DarwinMontiel/taller-de-robots/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![Robocorp](https://img.shields.io/badge/Robocorp-tareas%20%2B%20navegador-00A39E)
 ![RPA Framework](https://img.shields.io/badge/RPA%20Framework-HTTP%20·%20PDF-2E7D32)
@@ -98,7 +98,7 @@ Así se ve un reporte de turno con un pedido fallido y una fila apartada (datos 
 mismos que usan las pruebas):
 
 ```markdown
-# Reporte de turno · Robot de pedidos
+# Reporte de turno · Taller de robots
 
 Inicio: 2026-01-05 07:00
 

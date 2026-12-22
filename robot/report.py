@@ -63,7 +63,7 @@ class ShiftReport:
 
     def render(self) -> str:
         lines = [
-            "# Reporte de turno · Robot de pedidos",
+            "# Reporte de turno · Taller de robots",
             "",
             f"Inicio: {self.started_at:%Y-%m-%d %H:%M}",
             "",
