@@ -92,3 +92,12 @@ def test_rejection_reasons_never_leak_row_values() -> None:
     assert len(batch.rejected) == 3
     assert secret not in reasons
     assert "abc" not in reasons
+
+
+def test_rejected_lines_match_the_file_when_it_has_blank_lines(tmp_path: Path) -> None:
+    csv_file = tmp_path / "pedidos.csv"
+    csv_file.write_text(
+        "Order number,Head,Body,Legs,Address\n1,1,2,3,A\n\n\n2,9,2,3,B\n", encoding="utf-8"
+    )
+
+    assert [row.line for row in read_orders(csv_file).rejected] == [5]

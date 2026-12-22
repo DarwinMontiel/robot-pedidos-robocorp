@@ -89,10 +89,14 @@ class OrderPage:
     def reset(self) -> bool:
         """Vuelve a un formulario limpio después de un pedido fallido.
 
+        La URL del formulario lleva ``#``: navegar a la misma dirección no recarga la página y
+        dejaría los datos del pedido anterior. Pasar por ``about:blank`` obliga a cargarla.
+
         Devuelve ``False`` si el sitio no cargó: el siguiente pedido lo intentará de nuevo y, si
         sigue caído, quedará como fallido con su propia evidencia, sin detener el lote.
         """
         try:
+            self.page.goto("about:blank")
             self.open()
         except Exception:
             return False
