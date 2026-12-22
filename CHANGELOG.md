@@ -4,6 +4,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+### Cambiado
+- El repositorio pasa a llamarse `taller-de-robots` (antes `robot-pedidos-robocorp`).
+
 ### Corregido
 - Tras un pedido fallido el formulario no se recargaba (la URL lleva `#`) y conservaba los datos
   del pedido anterior. Ahora se fuerza una carga completa.
